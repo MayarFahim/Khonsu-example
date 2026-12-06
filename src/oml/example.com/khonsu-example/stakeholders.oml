@@ -1,0 +1,21 @@
+@dc:title "Selene Stakeholders"
+description <https://example.com/khonsu-example/stakeholders#> as stakeholders {
+    extends <https://example.com/khonsu-example/instances#> as instances
+    uses <http://purl.org/dc/elements/1.1/> as dc
+    uses <https://www.modelware.io/khonsu/base#> as base
+    uses <https://www.modelware.io/khonsu/vocabulary#> as vocab
+
+    instance PowerSystemsEngineer : vocab:Stakeholder [
+        base:description "The engineer responsible for Selene's power-system interests."
+        base:priority "High"
+        vocab:maturityLevel "Conceptual"
+        vocab:hasInterestIn instances:LunarNightSurvivalMission
+        vocab:teamSizePeople 1
+    ]
+
+    instance ThermalEngineer : vocab:Stakeholder [
+        base:description "Designs survival heaters and thermal control for the lunar night"
+        vocab:hasInterestIn instances:LunarNightSurvivalMission
+        vocab:teamSizePeople 2
+    ]
+}

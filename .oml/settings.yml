@@ -1,0 +1,11 @@
+oml-code:
+  schemaVersion: 1
+project:
+  name: "@modelware/khonsu-example"
+  version: 0.1.0
+  description: "An example project built with the packaged Khonsu method"
+sources: [src]
+dependencies:
+  "@modelware/khonsu-method": "^1.0.0"
+defaults:
+  render: -m src/md -b build/web -c src/oml/example.com/khonsu-example/bundle.oml

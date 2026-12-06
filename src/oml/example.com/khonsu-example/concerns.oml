@@ -1,0 +1,13 @@
+@dc:title "Selene Power Concerns"
+description <https://example.com/khonsu-example/concerns#> as concerns {
+    uses <http://purl.org/dc/elements/1.1/> as dc
+    uses <https://www.modelware.io/khonsu/base#> as base
+    uses <https://www.modelware.io/khonsu/vocabulary#> as vocab
+
+    instance EnergyBalanceConcern : vocab:Concern [
+        base:description "Ensure available stored and generated energy is sufficient for Selene's power loads."
+        base:expression "Available energy shall cover all survival and essential-system loads throughout the 14-day lunar night."
+        base:priority "High"
+        vocab:maturityLevel "Conceptual"
+    ]
+}

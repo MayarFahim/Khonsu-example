@@ -1,0 +1,10 @@
+description <https://example.com/khonsu-example/codegen#> as configs {
+    uses <http://opencaesar.io/codegen#> as codegen
+    extends <https://www.modelware.io/khonsu/codegen/traceability#> as traceability
+
+    instance rtm : codegen:Config [
+        codegen:spec traceability:RequirementsTraceabilitySpec
+        codegen:context "https://example.com/khonsu-example/bundle"
+        codegen:binding [ codegen:key "path" codegen:value "build/docs" ]
+    ]
+}

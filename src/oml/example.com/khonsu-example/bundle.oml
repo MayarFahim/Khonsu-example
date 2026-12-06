@@ -1,0 +1,7 @@
+description bundle <https://example.com/khonsu-example/bundle#> as projectBundle {
+    uses <https://www.modelware.io/khonsu/bundle#>
+    includes <https://example.com/khonsu-example/instances#>
+    includes <https://example.com/khonsu-example/stakeholders#>
+    includes <https://example.com/khonsu-example/concerns#>
+    includes <https://example.com/khonsu-example/requirements#>
+}

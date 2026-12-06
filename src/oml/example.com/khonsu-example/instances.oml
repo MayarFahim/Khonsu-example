@@ -1,0 +1,93 @@
+@dc:title "Selene Rover Instances"
+description <https://example.com/khonsu-example/instances#> as instances {
+    uses <http://purl.org/dc/elements/1.1/> as dc
+    uses <https://www.modelware.io/khonsu/base#> as base
+    uses <https://www.modelware.io/khonsu/vocabulary#> as vocab
+    uses <http://opencaesar.io/si/> as si
+
+    instance SeleneRover : vocab:WheeledRover [
+        base:description "Selene is a wheeled lunar rover designed to survive the lunar night."
+        base:priority "High"
+        vocab:maturityLevel "Conceptual"
+        vocab:executes LunarNightSurvivalMission
+        vocab:provides SeleneMobility
+        vocab:provides SeleneNavigation
+        vocab:aggregates PowerSubsystem
+    ]
+
+    instance LunarNightSurvivalMission : vocab:Mission [
+        base:description "Selene's lunar-night survival mission."
+        base:priority "High"
+        vocab:maturityLevel "Conceptual"
+        vocab:missionObjective "Survive a 14-day lunar night and resume operations"
+    ]
+
+    instance PowerSubsystem : vocab:SubSystem [
+        base:description "The subsystem that stores, generates, and distributes electrical power."
+        base:priority "High"
+        vocab:maturityLevel "Conceptual"
+        vocab:composes SolarArray
+        vocab:composes LiIonBattery
+        vocab:composes PowerDistributionUnit
+    ]
+
+    instance SolarArray : vocab:Component [
+        base:description "Solar array providing electrical generation for Selene."
+        base:priority "High"
+        vocab:maturityLevel "Conceptual"
+        vocab:mass 25.0^^si:kg
+        vocab:powerGeneration 300.0^^si:watt
+    ]
+
+    instance LiIonBattery : vocab:Component [
+        base:description "Lithium-ion battery storing energy for lunar-night survival."
+        base:priority "High"
+        vocab:maturityLevel "Conceptual"
+        vocab:mass 40.0^^si:kg
+    ]
+
+    instance PowerDistributionUnit : vocab:Component [
+        base:description "Power distribution unit routing electrical power to rover loads."
+        base:priority "Medium"
+        vocab:maturityLevel "Conceptual"
+        vocab:mass 5.0^^si:kg
+        vocab:powerConsumption 5.0^^si:watt
+    ]
+
+    instance SelenePower : vocab:Capability [
+        base:description "Selene's capability to generate, store, and distribute electrical power."
+        base:priority "High"
+        vocab:maturityLevel "Conceptual"
+        vocab:implementedBy PowerSubsystem
+    ]
+
+    instance SeleneMobility : vocab:MobilityCapability [
+        base:description "Minimal mobility capability required for the Selene rover."
+        base:priority "Medium"
+        vocab:maturityLevel "Conceptual"
+    ]
+
+    instance DriveMotor : vocab:Actuator [
+        base:description "Drive motor supporting Selene mobility."
+        base:priority "Medium"
+        vocab:maturityLevel "Conceptual"
+        vocab:drives SeleneMobility
+    ]
+
+    instance SeleneNavigation : vocab:NavigationCapability [
+        base:description "Minimal navigation capability required for the Selene rover."
+        base:priority "Medium"
+        vocab:maturityLevel "Conceptual"
+    ]
+
+    instance HazCam : vocab:CameraSensor [
+        base:description "Hazard camera supporting Selene navigation."
+        base:priority "Medium"
+        vocab:maturityLevel "Conceptual"
+        vocab:enables SeleneNavigation
+    ]
+
+    instance SolarArrayDriveMotor : vocab:Component [
+        base:description "Rotates the solar array to track the sun"
+    ]
+}

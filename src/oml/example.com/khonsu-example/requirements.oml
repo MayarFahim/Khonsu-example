@@ -1,0 +1,70 @@
+@dc:title "Selene Power Requirements"
+description <https://example.com/khonsu-example/requirements#> as requirements {
+    extends <https://example.com/khonsu-example/instances#> as instances
+    uses <http://purl.org/dc/elements/1.1/> as dc
+    uses <https://www.modelware.io/khonsu/base#> as base
+    uses <https://www.modelware.io/khonsu/vocabulary#> as vocab
+
+    instance REQ-PWR-101 : vocab:Requirement [
+        base:description "The battery shall sustain the survival heaters throughout the lunar night."
+        base:priority "High"
+        vocab:maturityLevel "Conceptual"
+        vocab:requirementId "REQ-PWR-101"
+        vocab:requirementType "Performance"
+        vocab:verificationMethod "Test"
+        vocab:requirementStatus "Draft"
+        vocab:allocatedTo instances:PowerSubsystem
+        vocab:isPursuedBy instances:LunarNightSurvivalMission
+        vocab:isVerifiedBy VER-PWR-101
+        vocab:isSatisfiedBy instances:SelenePower
+    ]
+
+    instance REQ-PWR-102 : vocab:Requirement [
+        base:description "The solar array shall generate at least 300 W at noon."
+        base:priority "High"
+        vocab:maturityLevel "Conceptual"
+        vocab:requirementId "REQ-PWR-102"
+        vocab:requirementType "Performance"
+        vocab:verificationMethod "Test"
+        vocab:requirementStatus "Draft"
+        vocab:allocatedTo instances:PowerSubsystem
+        vocab:isPursuedBy instances:LunarNightSurvivalMission
+        vocab:isVerifiedBy VER-PWR-102
+        vocab:isSatisfiedBy instances:SelenePower
+    ]
+
+    instance VER-PWR-101 : vocab:VerificationActivity [
+        base:description "Test battery support of the survival heaters for the lunar-night duration."
+        base:priority "High"
+        vocab:maturityLevel "Conceptual"
+        vocab:verificationStatus "Planned"
+    ]
+
+    instance VER-PWR-102 : vocab:VerificationActivity [
+        base:description "Test solar-array output at noon under the specified operating conditions."
+        base:priority "High"
+        vocab:maturityLevel "Conceptual"
+        vocab:verificationStatus "Planned"
+    ]
+
+    instance REQ-PWR-103 : vocab:Requirement [
+        vocab:requirementId "REQ-PWR-103"
+        base:description "The power distribution unit shall isolate a faulted load within 100 ms"
+        vocab:requirementStatus "Draft"
+        vocab:requirementType "Performance"
+        vocab:allocatedTo instances:PowerSubsystem
+        vocab:isPursuedBy instances:LunarNightSurvivalMission
+        vocab:isVerifiedBy VER-PWR-101
+        vocab:verificationMethod "Test"
+    ]
+
+    instance REQ-PWR-104 : vocab:Requirement [
+        vocab:requirementId "REQ-PWR-104"
+        base:description "The battery state of charge shall be reported to ground every 60 s"
+        vocab:requirementStatus "Draft"
+        vocab:requirementType "Functional"
+        vocab:allocatedTo instances:PowerSubsystem
+        vocab:isPursuedBy instances:LunarNightSurvivalMission
+        vocab:verificationMethod "Demonstration"
+    ]
+}
